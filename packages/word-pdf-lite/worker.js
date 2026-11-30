@@ -1,6 +1,5 @@
-import init, { addFont, convertToPdf } from './word_pdf_lite.js';
+import init, { addFont, addFontShard, convertToPdf } from './word_pdf_lite.js';
 
-const ready = init();
 const installed = new Set();
 let catalog;
 let queue = Promise.resolve();
@@ -46,23 +45,30 @@ async function convert(bytes, autoFonts) {
       if (!catalog) {
         const response = await fetchFontAsset('index.json');
         const entries = await response.json();
-        if (!Array.isArray(entries) || entries.some(font => !/^[\w-]+\.(otf|ttf)$/.test(font.file))) {
+        if (!Array.isArray(entries) || entries.some(font => !/^[\w-]+\.(otf|ttf|woff2)$/.test(font.file))) {
           throw new Error('Invalid fonts/index.json');
         }
         catalog = entries;
       }
-      const font = chooseFont(error.missingCodePoints);
+      let missing = error.missingCodePoints;
+      let font = chooseFont(missing);
       if (!font) throw error;
-      const response = await fetchFontAsset(font.file);
-      addFont(font.file, new Uint8Array(await response.arrayBuffer()));
-      installed.add(font.file);
+      while (font) {
+        const response = await fetchFontAsset(font.file);
+        const data = new Uint8Array(await response.arrayBuffer());
+        if (font.family) addFontShard(font.family, data);
+        else addFont(font.file, data);
+        installed.add(font.file);
+        missing = missing.filter(code => !covers(font.ranges, code));
+        font = chooseFont(missing);
+      }
     }
   }
 }
 
 async function handle({ id, type, bytes, name, autoFonts = true }) {
   try {
-    await ready;
+    await init();
     if (!(bytes instanceof ArrayBuffer)) {
       throw new TypeError('bytes must be an ArrayBuffer');
     }

@@ -12,6 +12,17 @@ pub fn add_font(name: &str, bytes: &[u8]) -> Result<(), JsError> {
     Ok(())
 }
 
+// Subsets retain the source font's internal family. Register each under its own
+// family so a later shard doesn't get discarded as an already installed face.
+#[wasm_bindgen(js_name = addFontShard)]
+pub fn add_font_shard(family: &str, bytes: &[u8]) -> Result<(), JsError> {
+    let font = wordcraft_fonts::decode_font_file(bytes).map_err(js_error)?;
+    if FontDb::global().add_document_fonts(vec![(font, family.to_owned())]) == 0 {
+        return Err(JsError::new("Could not register font shard"));
+    }
+    Ok(())
+}
+
 #[wasm_bindgen(js_name = convertToPdf)]
 pub fn convert_to_pdf(bytes: &[u8]) -> Result<Vec<u8>, JsValue> {
     let document = if bytes.starts_with(b"PK\x03\x04") {

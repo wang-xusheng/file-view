@@ -84,7 +84,7 @@ export default () => (
 
 `url` 也支持没有 `.docx` 后缀的文件接口和本地 `Blob URL`。对于本地 `File`，调用方用 `URL.createObjectURL(file)` 生成输入地址，在切换文件或卸载时释放它。
 
-组件包包含 Worker、WASM 和默认字体。支持模块 Worker 和 `new URL(..., import.meta.url)` 资源打包的应用可直接使用上面的示例。转换器在预览时加载，字体仅在缺字时下载；只有自行部署转换器时才需要配置 `workerUrl`。
+组件包包含 Worker、压缩的 WASM 和默认字体。支持模块 Worker、`DecompressionStream('gzip')` 和 `new URL(..., import.meta.url)` 资源打包的应用可直接使用上面的示例。转换器在预览时加载，已有字体能够显示的文字不会触发字体请求。中文缺字时只下载覆盖缺字的 WOFF2 分片，无需下载整份中文字体；只有自行部署转换器时才需要配置 `workerUrl`。
 
 ## 格式与字体限制
 

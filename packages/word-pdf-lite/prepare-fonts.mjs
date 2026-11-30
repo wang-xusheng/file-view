@@ -1,3 +1,4 @@
+import { Buffer } from 'node:buffer';
 import { createHash, randomUUID } from 'node:crypto';
 import { mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -5,6 +6,7 @@ import process from 'node:process';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import opentype from 'opentype.js';
+import subsetFont from 'subset-font';
 
 const noto = 'https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac';
 const cjk = 'https://raw.githubusercontent.com/notofonts/noto-cjk/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans';
@@ -40,19 +42,46 @@ async function download(url, cacheDir) {
   return bytes;
 }
 
-function fontRanges(bytes) {
+function codePoints(bytes) {
   const buffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
   const { glyphIndexMap } = opentype.parse(buffer, { lowMemory: true }).tables.cmap;
-  const ranges = [];
   // Integer keys iterate in ascending order. Glyph zero means the character is missing.
-  for (const [key, glyph] of Object.entries(glyphIndexMap)) {
-    if (!glyph) continue;
-    const code = Number(key);
+  return Object.keys(glyphIndexMap).filter(key => glyphIndexMap[key]).map(Number);
+}
+
+function rangesOf(points) {
+  const ranges = [];
+  for (const code of points) {
     const last = ranges.at(-1);
     if (last && last[1] + 1 === code) last[1] = code;
     else ranges.push([code, code]);
   }
   return ranges;
+}
+
+function cjkShards(points) {
+  // GB 2312 level one: the 3,755 frequently used simplified Chinese characters.
+  const decoder = new TextDecoder('gb18030');
+  const common = new Set();
+  for (let row = 0xb0; row <= 0xd7; row++) {
+    const last = row === 0xd7 ? 0xf9 : 0xfe;
+    for (let col = 0xa1; col <= last; col++) {
+      common.add(decoder.decode(Uint8Array.of(row, col)).codePointAt(0));
+    }
+  }
+  const basic = [];
+  const extra = [];
+  for (const code of points) {
+    const punctuation = (code >= 0x2000 && code <= 0x206f) || (code >= 0x3000 && code <= 0x303f)
+      || (code >= 0xff00 && code <= 0xffef);
+    (code < 128 || common.has(code) || punctuation ? basic : extra).push(code);
+  }
+  const shards = [['common', basic]];
+  const size = 1536;
+  for (let i = 0; i < extra.length; i += size) {
+    shards.push([extra[i].toString(16), extra.slice(i, i + size)]);
+  }
+  return shards;
 }
 
 function fontUrl(script) {
@@ -73,8 +102,23 @@ export async function prepareFonts(output, scripts, cacheDir) {
     const url = fontUrl(script);
     const file = path.posix.basename(url);
     const bytes = await download(url, cacheDir);
-    catalog.push({ file, bytes: bytes.length, ranges: fontRanges(bytes) });
-    await writeAtomic(path.join(output, file), bytes);
+    const points = codePoints(bytes);
+    if (script === 'CJK') {
+      for (const [id, shard] of cjkShards(points)) {
+        const family = `NotoSansCJKsc-${id}`;
+        const file = `${family}.woff2`;
+        // PDFs retain vector outlines and advances; omit screen-grid hinting instructions.
+        const data = await subsetFont(Buffer.from(bytes), String.fromCodePoint(...shard), {
+          targetFormat: 'woff2',
+          noHinting: true,
+        });
+        await writeAtomic(path.join(output, file), data);
+        catalog.push({ file, family, bytes: data.length, ranges: rangesOf(shard) });
+      }
+    } else {
+      catalog.push({ file, bytes: bytes.length, ranges: rangesOf(points) });
+      await writeAtomic(path.join(output, file), bytes);
+    }
   }
   if (selected.has('CJK')) {
     await writeAtomic(path.join(output, 'OFL-CJK.txt'), await download(`${cjk}/LICENSE`, cacheDir));
@@ -83,6 +127,7 @@ export async function prepareFonts(output, scripts, cacheDir) {
     await writeAtomic(path.join(output, 'OFL-Noto.txt'), await download(`${noto}/LICENSE`, cacheDir));
   }
   await writeAtomic(path.join(output, 'index.json'), JSON.stringify(catalog));
+  if (selected.has('CJK')) await rm(path.join(output, path.basename(fontUrl('CJK'))), { force: true });
   console.log(`Prepared ${catalog.length} fonts in ${output}`);
 }
 
