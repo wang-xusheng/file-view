@@ -7,7 +7,7 @@
 | 目录 | 包 | 职责 |
 | --- | --- | --- |
 | [`packages/file-view`](packages/file-view) | `@luo-luo/file-view` | React 预览组件、Rslib 构建及 Rspress 示例站 |
-| [`packages/msg-parser-wasm`](packages/msg-parser-wasm) | `msg-parser-wasm` | 从 Rust 构建 MSG 解析器；`MsgView` 通过 `workspace:*` 使用本地包 |
+| [`packages/msg-parser-wasm`](packages/msg-parser-wasm) | `msg-parser-wasm` | 从 Rust 构建 MSG 解析器；版本匹配时工作区链接本地包，外部项目安装 npm 上的对应版本 |
 | [`packages/word-pdf-lite`](packages/word-pdf-lite) | `word-pdf-lite` | 独立的 DOC/DOCX → PDF 转换器、Worker 和按需字体工具 |
 
 Word 转换器可以单独使用；现有 React 组件的导入方式不变。

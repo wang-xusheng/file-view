@@ -1,6 +1,6 @@
 {
   "name": "@luo-luo/file-view",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "React components for previewing Word, PDF, Outlook MSG, images and spreadsheets in the browser.",
   "homepage": "https://wang-xusheng.github.io/file-view/",
   "repository": {
@@ -56,8 +56,8 @@
   "dependencies": {
     "@ant-design/icons": "^6.1.0",
     "@rspack/core": "^1.7.6",
-    "@univerjs/preset-sheets-core": "^0.21.0",
-    "@univerjs/presets": "^0.21.0",
+    "@univerjs/preset-sheets-core": "0.24.0",
+    "@univerjs/presets": "0.24.0",
     "ahooks": "^3.9.6",
     "antd": "^6.3.1",
     "comlink": "^4.4.2",
@@ -65,7 +65,7 @@
     "exceljs": "^4.4.0",
     "fabric": "5.5.2-browser",
     "iconv-lite": "^0.7.2",
-    "msg-parser-wasm": "workspace:*",
+    "msg-parser-wasm": "0.0.4-beta",
     "pdfjs-dist": "5.3.31",
     "react-pdf": "10.0.1",
     "rtf-stream-parser": "^3.8.1"
