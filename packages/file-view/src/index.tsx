@@ -1,5 +1,7 @@
 export { default as PdfView } from './pdf-view/PdfView'
 export type { PdfViewProps } from './pdf-view/PdfView'
+export { default as WordView } from './word-view/WordView'
+export type { WordViewProps } from './word-view/WordView'
 export { default as MsgView } from './msg-view/MsgView'
 export type { MsgViewProps } from './msg-view/MsgView'
 export { default as ImageView } from './image-view/ImageView'

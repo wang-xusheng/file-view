@@ -10,6 +10,7 @@ storybook-static
 doc_build/
 target/
 packages/msg-parser-wasm/pkg/
+packages/file-view/src/assets/word-pdf/
 
 # IDE
 .vscode/*

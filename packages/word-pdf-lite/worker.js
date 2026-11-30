@@ -1,13 +1,12 @@
 import init, { addFont, convertToPdf } from './word_pdf_lite.js';
 
 const ready = init();
-const fontDirectory = new URL('./fonts/', import.meta.url);
 const installed = new Set();
 let catalog;
 let queue = Promise.resolve();
 
 async function fetchFontAsset(name) {
-  const response = await fetch(new URL(name, fontDirectory), { mode: 'same-origin' });
+  const response = await fetch(new URL(`./fonts/${name}`, import.meta.url), { mode: 'same-origin' });
   if (!response.ok) throw new Error(`Cannot load fonts/${name}: HTTP ${response.status}`);
   return response;
 }

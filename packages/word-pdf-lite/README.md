@@ -19,10 +19,10 @@ const bytes = await file.arrayBuffer();
 worker.postMessage({ id: 1, type: 'convert', bytes }, [bytes]);
 ```
 
-Worker 默认在缺字时才请求同源的 `fonts/index.json` 和所需字体。部署前在装有 Python `fonttools` 的环境中执行，例如：
+Worker 默认在缺字时才请求同源的 `fonts/index.json` 和所需字体。独立部署转换器时可用 Node.js 生成字体目录，例如：
 
 ```bash
-python3 packages/word-pdf-lite/prepare-fonts.py /path/to/public/vendor/word-pdf/fonts CJK Thai Arabic
+node packages/word-pdf-lite/prepare-fonts.mjs /path/to/public/vendor/word-pdf/fonts CJK Thai Arabic
 ```
 
-也可以向 Worker 发送 `type: 'font'`、`name`、`bytes`（ArrayBuffer）预加载指定字体，或在转换消息中设置 `autoFonts: false` 禁用自动下载。不需要内置 Worker 的调用方可以 `import init, { addFont, convertToPdf } from 'word-pdf-lite'`。覆盖范围和旧 DOC 限制见[样例验证](../../research/word-preview/pdf-lite/README.md)。
+也可以向 Worker 发送 `type: 'font'`、`name`、`bytes`（ArrayBuffer）预加载指定字体，或在转换消息中设置 `autoFonts: false` 禁用自动下载。不需要内置 Worker 的调用方可以 `import init, { addFont, convertToPdf } from 'word-pdf-lite'`。React 组件用法和格式限制见 [WordView 文档](../file-view/docs/WordView.mdx)。

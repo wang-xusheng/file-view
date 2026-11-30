@@ -5,7 +5,10 @@
   "type": "module",
   "main": "./dist/word_pdf_lite.js",
   "types": "./dist/word_pdf_lite.d.ts",
-  "files": ["dist/word_pdf_lite*", "dist/worker.js", "prepare-fonts.py", "third-party-licenses.tar.gz"],
+  "files": ["dist/word_pdf_lite*", "dist/worker.js", "prepare-fonts.mjs", "third-party-licenses.tar.gz"],
+  "dependencies": {
+    "opentype.js": "1.3.4"
+  },
   "scripts": {
     "build": "wasm-pack build --target web --out-dir dist --no-pack --no-opt --locked && node -e \"require('node:fs').copyFileSync('worker.js', 'dist/worker.js')\""
   },

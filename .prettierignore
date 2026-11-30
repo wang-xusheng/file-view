@@ -7,4 +7,4 @@ yarn.lock
 **/target/
 packages/msg-parser-wasm/pkg/
 packages/file-view/src/assets/libheif-wasm/
-research/
+packages/file-view/src/assets/word-pdf/

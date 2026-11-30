@@ -22,6 +22,9 @@ export default defineConfig({
       },
       output: {
         target: 'web',
+        copy: [
+          { from: 'src/assets/word-pdf', to: 'word-pdf' },
+        ],
       },
     },
     {

@@ -22,13 +22,15 @@ import { useDebounceEffect, useSize } from 'ahooks'
 pdfjs.GlobalWorkerOptions.workerSrc = `https://cdn.jsdelivr.net/npm/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`
 export interface PdfViewProps {
   /**
-   * PDF 文件的 URL 地址。若 URL 后缀不是 `.pdf`，将显示「文件无法预览」提示。
+   * PDF 文件的 URL 地址。使用 Blob URL 时须同时传入以 `.pdf` 结尾的 fileName。
    */
   url?: string
   /**
    * 渲染在工具栏左侧的自定义内容，可用于展示文件名、标题或操作按钮等。
    */
   leftDom?: React.ReactNode
+  /** 替换工具栏的下载按钮，默认下载当前 PDF。 */
+  downloadAction?: React.ReactNode
   /**
    * 文件名称，用于下载时的默认文件名，以及全屏预览弹窗的标题和无法预览时的提示信息。
    */
@@ -38,7 +40,7 @@ export interface PdfViewProps {
 const DEFAULT_SCALE = 0.9
 
 const PdfView: React.FC<PdfViewProps> = (props) => {
-  const { url, fileName, leftDom } = props
+  const { url, fileName, leftDom, downloadAction } = props
 
   const pdfOptions = useMemo(
     () => ({
@@ -62,7 +64,8 @@ const PdfView: React.FC<PdfViewProps> = (props) => {
   const attachViewRef = useRef<HTMLDivElement>(null)
   const [isFullscreen, setIsFullscreen] = useState(false)
   const attachViewWidth = useSize(attachViewRef)?.width
-  const ispdf = url?.split('.').pop()?.toLowerCase() === 'pdf'
+  const isBlobPdf = !!url?.startsWith('blob:') && !!fileName?.toLowerCase().endsWith('.pdf')
+  const ispdf = isBlobPdf || url?.split('.').pop()?.toLowerCase() === 'pdf'
 
   const onDocumentLoadSuccess = useCallback((pdf: pdfjs.PDFDocumentProxy) => {
     documentRef.current = pdf
@@ -150,19 +153,21 @@ const PdfView: React.FC<PdfViewProps> = (props) => {
     }
   }, [])
 
-  return (
+  const viewer = (
     <div className="pdf-view" ref={attachViewRef}>
       {/* --- 控制栏 --- */}
       <div className="pdf-view-tools">
         <div className="pdf-view-tools-left">{leftDom}</div>
         <div className="pdf-view-tools-right">
           <div className="rotate-buttons btn-28">
-            <Button
+            {downloadAction ?? <Button
               size="small"
               type="text"
               icon={<DownloadOutlined />}
+              aria-label="下载 PDF"
+              title="下载 PDF"
               onClick={() => url && downloadFile(url, fileName)}
-            />
+            />}
           </div>
           <div className="zoom-buttons">
             <Button
@@ -272,6 +277,12 @@ const PdfView: React.FC<PdfViewProps> = (props) => {
         </div>
       </div>
 
+    </div>
+  )
+
+  return (
+    <>
+      {!(isFullscreen && isBlobPdf) && viewer}
       {isFullscreen && (
         <Modal
           open={isFullscreen}
@@ -279,7 +290,7 @@ const PdfView: React.FC<PdfViewProps> = (props) => {
           title={fileName || 'PDF 预览'}
           width="80%"
           footer={[
-            <Button key="newTab" onClick={() => url && redirectToUrl(url, true)}>
+            !isBlobPdf && <Button key="newTab" onClick={() => url && redirectToUrl(url, true)}>
               新标签页打开
             </Button>,
             <Button key="close" type="primary" onClick={() => setIsFullscreen(false)}>
@@ -287,10 +298,12 @@ const PdfView: React.FC<PdfViewProps> = (props) => {
             </Button>,
           ]}
         >
-          <iframe src={url} style={{ width: '100%', height: 'calc(100vh - 300px)', border: 'none' }} />
+          {isBlobPdf
+            ? <div style={{ height: 'calc(100vh - 300px)' }}>{viewer}</div>
+            : <iframe src={url} style={{ width: '100%', height: 'calc(100vh - 300px)', border: 'none' }} />}
         </Modal>
       )}
-    </div>
+    </>
   )
 }
 

@@ -15,6 +15,7 @@ Word 转换器可以单独使用；现有 React 组件的导入方式不变。
 |--------|---------|---------|
 | .pdf | react-pdf、pdf.js | PdfView |
 | .msg | msg-parser-wasm | MsgView |
+| .docx、.doc | word-pdf-lite | [WordView](packages/file-view/docs/WordView.mdx) |
 | (.avif、 .webp、 .png、 .jpg、 .jpeg...)及.heic | fabric、libheif | ImageView |
 | .xlsx、.csv | exceljs、@univerjs | ExcelView |
 
@@ -55,7 +56,7 @@ rustup target add wasm32-unknown-unknown
 cargo install wasm-pack --version 0.15.0 --locked  # 尚未安装时
 pnpm install --frozen-lockfile
 pnpm run build     # 构建三个包；先编译 MSG，再构建依赖它的 React 库
-pnpm run build:file-view  # 只构建组件库及 MSG
+pnpm run build:file-view  # 构建组件库及其两个 WASM 依赖
 pnpm run build:msg        # MSG：pkg/bundler/ 与 pkg/web/
 pnpm run build:word       # Word：packages/word-pdf-lite/dist/
 pnpm run dev       # 监听模式
@@ -65,7 +66,7 @@ pnpm run lint      # 代码检查
 pnpm run format    # 代码格式化
 ```
 
-首次构建 WASM 需要联网获取 Cargo 依赖和匹配的 wasm-bindgen 工具。两个 Rust 包分别使用各自的 `Cargo.lock`；WordCraft 由 Cargo 按提交获取，无需手动克隆或解压研究包。修改 Rust 后重新运行对应的 `build:msg` 或 `build:word`。
+首次构建需要联网获取 Cargo 依赖、匹配的 wasm-bindgen 工具和默认字体。组件库构建时用 Node.js 准备 Word 资源和字体索引，后续构建复用已下载的字体。两个 Rust 包分别使用各自的 `Cargo.lock`；WordCraft 由 Cargo 按提交获取。修改 Rust 后重新运行对应的 `build:msg` 或 `build:word`。
 
 ## License
 MIT

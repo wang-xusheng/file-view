@@ -4,6 +4,7 @@
 | 文件类型 | 内部依赖 | 预览组件 |
 |--------|---------|---------|
 | .pdf | react-pdf、pdf.js | PdfView |
+| .docx、.doc | word-pdf-lite | [WordView](docs/WordView.mdx) |
 | .msg | msg-parser-wasm | MsgView |
 | (.avif、 .webp、 .png、 .jpg、 .jpeg...)及.heic | fabric、libheif | ImageView |
 | .xlsx、.csv | exceljs、@univerjs | ExcelView |
@@ -38,7 +39,7 @@ import { PdfView } from '@luo-luo/file-view';
 
 ## 开发
 
-在[工作区根目录](../../README.md#开发)执行 `pnpm run build:file-view` 构建本包和本地 MSG 解析器，或 `pnpm run doc` 启动示例站。
+在[工作区根目录](../../README.md#开发)执行 `pnpm run build:file-view` 构建本包及所需的 MSG 和 Word 转换模块，或 `pnpm run doc` 启动示例站。
 
 ## License
 MIT

@@ -26,7 +26,7 @@ export default defineConfig({
       pluginWorkspaceDev({
         startCurrent: true,
         workspaceFileDir: path.join(__dirname, '../..'),
-        projects: { 'msg-parser-wasm': { skip: true } },
+        projects: { 'msg-parser-wasm': { skip: true }, 'word-pdf-lite': { skip: true } },
       }),
       pluginNodePolyfill(),
     ],
@@ -35,6 +35,7 @@ export default defineConfig({
     pluginApiDocgen({
       entries: {
         PdfView: 'src/pdf-view/PdfView.tsx',
+        WordView: 'src/word-view/WordView.tsx',
       },
       apiParseTool: 'react-docgen-typescript',
     }),

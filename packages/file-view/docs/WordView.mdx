@@ -1,0 +1,95 @@
+---
+title: WordView · Word 预览
+---
+
+# WordView
+
+`WordView` 在浏览器 Worker 中把 DOCX 或二进制 DOC 转成 PDF，交给组件库的 [PdfView](./PdfView) 展示。普通和全屏预览均支持缩放、旋转，工具栏的「下载」菜单可选择 Word 原文件或转换后的 PDF。
+
+## DOCX / DOC 示例
+
+默认预览 DOCX，可切换到 DOC 对比同一份内容。
+
+```jsx preview
+import React, { useState } from 'react';
+import { WordView } from '@luo-luo/file-view';
+import '@luo-luo/file-view/index.css';
+
+export default () => {
+  const [format, setFormat] = useState('docx');
+  const name = `word-example.${format}`;
+  return (
+    <section aria-label="Word 格式示例">
+      <label>
+        示例格式：
+        <select value={format} onChange={event => setFormat(event.target.value)}>
+          <option value="docx">DOCX</option>
+          <option value="doc">DOC</option>
+        </select>
+      </label>
+      <div style={{ height: '65vh' }}>
+        <WordView url={`/file-view/${name}`} fileName={name} leftDom={name} />
+      </div>
+    </section>
+  );
+};
+```
+
+## 选择文件
+
+选择本地 `.docx` 或 `.doc` 文件后，在下方独立预览。文件不会上传。
+
+```jsx preview
+import React, { useEffect, useState } from 'react';
+import { WordView } from '@luo-luo/file-view';
+import '@luo-luo/file-view/index.css';
+
+export default () => {
+  const [input, setInput] = useState(null);
+  useEffect(() => () => {
+    if (input) URL.revokeObjectURL(input.url);
+  }, [input]);
+
+  return (
+    <section aria-label="本地 Word 文件预览">
+      <label>
+        选择本地 Word 文件：
+        <input type="file" accept=".doc,.docx" onChange={event => {
+          const file = event.target.files?.[0];
+          if (file) setInput({ url: URL.createObjectURL(file), name: file.name });
+        }} />
+      </label>
+      {input && (
+        <div style={{ height: '65vh' }}>
+          <WordView url={input.url} fileName={input.name} leftDom={input.name} />
+        </div>
+      )}
+    </section>
+  );
+};
+```
+
+## 基础用法
+
+```tsx
+import { WordView } from '@luo-luo/file-view';
+import '@luo-luo/file-view/index.css';
+
+export default () => (
+  <div style={{ width: '100%', height: 600 }}>
+    <WordView url="/files/report.docx" fileName="报告.docx" leftDom="报告预览" />
+  </div>
+);
+```
+
+`url` 也支持没有 `.docx` 后缀的文件接口和本地 `Blob URL`。对于本地 `File`，调用方用 `URL.createObjectURL(file)` 生成输入地址，在切换文件或卸载时释放它。
+
+组件包包含 Worker、WASM 和默认字体。支持模块 Worker 和 `new URL(..., import.meta.url)` 资源打包的应用可直接使用上面的示例。转换器在预览时加载，字体仅在缺字时下载；只有自行部署转换器时才需要配置 `workerUrl`。
+
+## 格式与字体限制
+
+支持 DOCX 和常见的 Word 97–2003 二进制 DOC。部分 Word 6/95 文件只能读取正文；不能读取的旧编码、密码保护或伪装成 `.doc` 的 RTF 会提示转换失败。示例站提供 CJK、泰文和阿拉伯文字体；使用替代字体时换行和分页可能与原稿不同。
+
+## API
+
+<API moduleName="WordView" />

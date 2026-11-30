@@ -14,13 +14,15 @@
     "dist"
   ],
   "scripts": {
-    "build": "rslib build",
-    "dev": "rslib build --watch",
+    "prepare:word-assets": "node scripts/prepare-word-assets.mjs",
+    "build": "pnpm run prepare:word-assets && rslib build",
+    "dev": "pnpm run prepare:word-assets && rslib build --watch",
     "doc": "rspress dev",
     "doc:build": "rspress build",
     "doc:preview": "rspress preview"
   },
   "devDependencies": {
+    "word-pdf-lite": "workspace:*",
     "@rsbuild/plugin-node-polyfill": "^1.4.4",
     "@rsbuild/plugin-react": "^1.4.5",
     "@rsbuild/plugin-sass": "^1.5.0",
