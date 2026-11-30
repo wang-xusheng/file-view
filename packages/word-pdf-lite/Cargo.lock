@@ -231,12 +231,12 @@ dependencies = [
 [[package]]
 name = "craft-cfb"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=93dac78c93a7f1fd66e2022edeb089233b1dc45a#93dac78c93a7f1fd66e2022edeb089233b1dc45a"
+source = "git+https://github.com/wang-xusheng/craft-libs?rev=f451adaf38aecc4ab5e8a89f9cd2e7992c553bc9#f451adaf38aecc4ab5e8a89f9cd2e7992c553bc9"
 
 [[package]]
 name = "craft-codepage"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=93dac78c93a7f1fd66e2022edeb089233b1dc45a#93dac78c93a7f1fd66e2022edeb089233b1dc45a"
+source = "git+https://github.com/wang-xusheng/craft-libs?rev=f451adaf38aecc4ab5e8a89f9cd2e7992c553bc9#f451adaf38aecc4ab5e8a89f9cd2e7992c553bc9"
 
 [[package]]
 name = "craft-dds"
@@ -249,7 +249,7 @@ dependencies = [
 [[package]]
 name = "craft-doc-binary"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=93dac78c93a7f1fd66e2022edeb089233b1dc45a#93dac78c93a7f1fd66e2022edeb089233b1dc45a"
+source = "git+https://github.com/wang-xusheng/craft-libs?rev=f451adaf38aecc4ab5e8a89f9cd2e7992c553bc9#f451adaf38aecc4ab5e8a89f9cd2e7992c553bc9"
 dependencies = [
  "chrono",
  "craft-cfb",
@@ -331,7 +331,7 @@ dependencies = [
 [[package]]
 name = "craft-math"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=93dac78c93a7f1fd66e2022edeb089233b1dc45a#93dac78c93a7f1fd66e2022edeb089233b1dc45a"
+source = "git+https://github.com/wang-xusheng/craft-libs?rev=f451adaf38aecc4ab5e8a89f9cd2e7992c553bc9#f451adaf38aecc4ab5e8a89f9cd2e7992c553bc9"
 dependencies = [
  "craft-xml",
  "serde",
@@ -420,7 +420,7 @@ dependencies = [
 [[package]]
 name = "craft-wordmodel"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=93dac78c93a7f1fd66e2022edeb089233b1dc45a#93dac78c93a7f1fd66e2022edeb089233b1dc45a"
+source = "git+https://github.com/wang-xusheng/craft-libs?rev=f451adaf38aecc4ab5e8a89f9cd2e7992c553bc9#f451adaf38aecc4ab5e8a89f9cd2e7992c553bc9"
 dependencies = [
  "base64 0.23.1",
  "craft-math",
@@ -434,7 +434,7 @@ dependencies = [
 [[package]]
 name = "craft-xml"
 version = "0.1.0"
-source = "git+https://github.com/storytold/craft-libs?rev=93dac78c93a7f1fd66e2022edeb089233b1dc45a#93dac78c93a7f1fd66e2022edeb089233b1dc45a"
+source = "git+https://github.com/wang-xusheng/craft-libs?rev=f451adaf38aecc4ab5e8a89f9cd2e7992c553bc9#f451adaf38aecc4ab5e8a89f9cd2e7992c553bc9"
 dependencies = [
  "quick-xml",
  "serde",

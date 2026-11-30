@@ -21,6 +21,15 @@ getrandom = { version = "0.3", features = ["wasm_js"] }
 [patch.crates-io]
 krilla = { git = "https://github.com/storytold/craft-libs", rev = "93dac78c93a7f1fd66e2022edeb089233b1dc45a" }
 
+[patch."https://github.com/storytold/craft-libs"]
+# Keep the reader and the craft crates it shares with WordCraft on one source.
+craft-doc-binary = { git = "https://github.com/wang-xusheng/craft-libs", rev = "f451adaf38aecc4ab5e8a89f9cd2e7992c553bc9" }
+craft-wordmodel = { git = "https://github.com/wang-xusheng/craft-libs", rev = "f451adaf38aecc4ab5e8a89f9cd2e7992c553bc9" }
+craft-math = { git = "https://github.com/wang-xusheng/craft-libs", rev = "f451adaf38aecc4ab5e8a89f9cd2e7992c553bc9" }
+craft-xml = { git = "https://github.com/wang-xusheng/craft-libs", rev = "f451adaf38aecc4ab5e8a89f9cd2e7992c553bc9" }
+craft-cfb = { git = "https://github.com/wang-xusheng/craft-libs", rev = "f451adaf38aecc4ab5e8a89f9cd2e7992c553bc9" }
+craft-codepage = { git = "https://github.com/wang-xusheng/craft-libs", rev = "f451adaf38aecc4ab5e8a89f9cd2e7992c553bc9" }
+
 [profile.release]
 opt-level = "s"
 lto = true
