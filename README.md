@@ -1,5 +1,7 @@
 # file-view 工作区
 
+[![npm 版本](https://img.shields.io/npm/v/@luo-luo/file-view)](https://www.npmjs.com/package/@luo-luo/file-view) · [在线文档与示例](https://wang-xusheng.github.io/file-view/)
+
 三个包使用 pnpm workspace 统一安装和构建：
 
 | 目录 | 包 | 职责 |
@@ -22,6 +24,8 @@ Word 转换器可以单独使用；现有 React 组件的导入方式不变。
 ## 安装
 
 ```bash
+npm install @luo-luo/file-view
+# 或使用 pnpm
 pnpm add @luo-luo/file-view
 ```
 
@@ -29,6 +33,7 @@ pnpm add @luo-luo/file-view
 
 ```tsx
 import { PdfView } from '@luo-luo/file-view';
+import '@luo-luo/file-view/index.css';
 
 <div style={{ width: '600px', height: '800px' }}>
   <PdfView
