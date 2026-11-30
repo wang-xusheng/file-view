@@ -1,70 +1,26 @@
 {
-  "name": "@luo-luo/file-view",
-  "version": "0.0.9",
+  "name": "file-view-workspace",
+  "private": true,
   "type": "module",
-  "exports": {
-    ".": {
-      "types": "./dist/src/index.d.ts",
-      "import": "./dist/index.js"
-    },
-    "./index.css": "./dist/index.css"
-  },
-  "types": "./dist/src/index.d.ts",
-  "files": [
-    "dist"
-  ],
+  "packageManager": "pnpm@10.34.5",
   "scripts": {
-    "build": "rslib build",
-    "dev": "rslib build --watch",
-    "doc": "rspress dev",
-    "doc:build": "rspress build",
-    "doc:preview": "rspress preview",
-    "format": "prettier --write .",
-    "lint": "eslint ."
+    "build": "pnpm -r run build",
+    "build:msg": "pnpm --filter msg-parser-wasm run build",
+    "build:word": "pnpm --filter word-pdf-lite run build",
+    "build:file-view": "pnpm --filter @luo-luo/file-view... run build",
+    "dev": "pnpm run build:msg && pnpm --filter @luo-luo/file-view run dev",
+    "doc": "pnpm run build:msg && pnpm --filter @luo-luo/file-view run doc",
+    "doc:build": "pnpm run build:file-view && pnpm --filter @luo-luo/file-view run doc:build",
+    "doc:preview": "pnpm --filter @luo-luo/file-view run doc:preview",
+    "lint": "eslint .",
+    "format": "prettier --write ."
   },
   "devDependencies": {
     "@eslint/js": "^9.39.2",
-    "@rsbuild/plugin-node-polyfill": "^1.4.4",
-    "@rsbuild/plugin-react": "^1.4.5",
-    "@rsbuild/plugin-sass": "^1.5.0",
-    "@rslib/core": "^0.19.6",
-    "@rspress/core": "^2.0.3",
-    "@rspress/plugin-api-docgen": "^2.0.3",
-    "@rspress/plugin-preview": "^2.0.3",
-    "@types/fabric": "5.3.10",
-    "@types/node": "^24.10.13",
     "@types/react": "^19.2.14",
     "eslint": "^9.39.2",
     "globals": "^17.3.0",
     "prettier": "^3.8.1",
-    "react": "^19.2.4",
-    "react-dom": "^19.2.4",
-    "rsbuild-plugin-workspace-dev": "^0.1.4",
-    "typescript": "^5.9.3",
     "typescript-eslint": "^8.55.0"
-  },
-  "peerDependencies": {
-    "react": ">=16.9.0",
-    "react-dom": ">=16.9.0"
-  },
-  "publishConfig": {
-    "access": "public"
-  },
-  "dependencies": {
-    "@ant-design/icons": "^6.1.0",
-    "@rspack/core": "^1.7.6",
-    "@univerjs/preset-sheets-core": "^0.21.0",
-    "@univerjs/presets": "^0.21.0",
-    "ahooks": "^3.9.6",
-    "antd": "^6.3.1",
-    "comlink": "^4.4.2",
-    "dayjs": "^1.11.19",
-    "exceljs": "^4.4.0",
-    "fabric": "5.5.2-browser",
-    "iconv-lite": "^0.7.2",
-    "msg-parser-wasm": "0.0.4-beta",
-    "pdfjs-dist": "5.3.31",
-    "react-pdf": "10.0.1",
-    "rtf-stream-parser": "^3.8.1"
   }
 }

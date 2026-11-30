@@ -1,4 +1,14 @@
-# @luo-luo/file-view
+# file-view 工作区
+
+三个包使用 pnpm workspace 统一安装和构建：
+
+| 目录 | 包 | 职责 |
+| --- | --- | --- |
+| [`packages/file-view`](packages/file-view) | `@luo-luo/file-view` | React 预览组件、Rslib 构建及 Rspress 示例站 |
+| [`packages/msg-parser-wasm`](packages/msg-parser-wasm) | `msg-parser-wasm` | 从 Rust 构建 MSG 解析器；`MsgView` 通过 `workspace:*` 使用本地包 |
+| [`packages/word-pdf-lite`](packages/word-pdf-lite) | `word-pdf-lite` | 独立的 DOC/DOCX → PDF 转换器、Worker 和按需字体工具 |
+
+Word 转换器可以单独使用；现有 React 组件的导入方式不变。
 
 基于 React 的文件预览组件库.
 | 文件类型 | 内部依赖 | 预览组件 |
@@ -7,9 +17,6 @@
 | .msg | msg-parser-wasm | MsgView |
 | (.avif、 .webp、 .png、 .jpg、 .jpeg...)及.heic | fabric、libheif | ImageView |
 | .xlsx、.csv | exceljs、@univerjs | ExcelView |
-
-...（word...）持续更新中...
-
 
 ## 安装
 
@@ -41,14 +48,24 @@ import { PdfView } from '@luo-luo/file-view';
 
 ## 开发
 
+使用 Node.js 20、pnpm 10.34.5、Rust（已验证 1.98.0）和 `wasm-pack` 0.15.0。在仓库根目录执行：
+
 ```bash
-pnpm install       # 安装依赖
-pnpm run build     # 构建库
+rustup target add wasm32-unknown-unknown
+cargo install wasm-pack --version 0.15.0 --locked  # 尚未安装时
+pnpm install --frozen-lockfile
+pnpm run build     # 构建三个包；先编译 MSG，再构建依赖它的 React 库
+pnpm run build:file-view  # 只构建组件库及 MSG
+pnpm run build:msg        # MSG：pkg/bundler/ 与 pkg/web/
+pnpm run build:word       # Word：packages/word-pdf-lite/dist/
 pnpm run dev       # 监听模式
 pnpm run doc       # 启动文档开发服务器
+pnpm run doc:build # 静态站输出至 packages/file-view/doc_build/
 pnpm run lint      # 代码检查
 pnpm run format    # 代码格式化
 ```
+
+首次构建 WASM 需要联网获取 Cargo 依赖和匹配的 wasm-bindgen 工具。两个 Rust 包分别使用各自的 `Cargo.lock`；WordCraft 由 Cargo 按提交获取，无需手动克隆或解压研究包。修改 Rust 后重新运行对应的 `build:msg` 或 `build:word`。
 
 ## License
 MIT

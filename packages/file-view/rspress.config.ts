@@ -17,7 +17,7 @@ export default defineConfig({
       alias: {
         localforage: path.join(
           __dirname,
-          'node_modules/.pnpm/localforage@1.10.0/node_modules/localforage/src/localforage.js',
+          'node_modules/localforage/src/localforage.js',
         ),
       },
     },
@@ -25,6 +25,8 @@ export default defineConfig({
       pluginSass(),
       pluginWorkspaceDev({
         startCurrent: true,
+        workspaceFileDir: path.join(__dirname, '../..'),
+        projects: { 'msg-parser-wasm': { skip: true } },
       }),
       pluginNodePolyfill(),
     ],

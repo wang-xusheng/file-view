@@ -6,5 +6,5 @@ export default [
   { languageOptions: { globals: globals.browser } },
   js.configs.recommended,
   ...ts.configs.recommended,
-  { ignores: ['dist/', 'doc_build/'] },
+  { ignores: ['**/dist/', '**/doc_build/', '**/target/', 'research/', 'packages/msg-parser-wasm/pkg/', '**/src/assets/libheif-wasm/'] },
 ];

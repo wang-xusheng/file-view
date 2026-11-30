@@ -2,3 +2,9 @@
 package-lock.json
 pnpm-lock.yaml
 yarn.lock
+**/dist/
+**/doc_build/
+**/target/
+packages/msg-parser-wasm/pkg/
+packages/file-view/src/assets/libheif-wasm/
+research/

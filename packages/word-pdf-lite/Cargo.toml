@@ -1,0 +1,29 @@
+[package]
+name = "word-pdf-lite"
+version = "0.2.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+js-sys = "=0.3.106"
+wasm-bindgen = "=0.2.129"
+wordcraft-doc = { git = "https://github.com/storytold/wordcraft", rev = "5d658dc033f3139926839bffd6ae0eef558c210c" }
+wordcraft-docbin = { git = "https://github.com/storytold/wordcraft", rev = "5d658dc033f3139926839bffd6ae0eef558c210c" }
+wordcraft-docx = { git = "https://github.com/storytold/wordcraft", rev = "5d658dc033f3139926839bffd6ae0eef558c210c" }
+wordcraft-fonts = { git = "https://github.com/storytold/wordcraft", rev = "5d658dc033f3139926839bffd6ae0eef558c210c" }
+wordcraft-layout = { git = "https://github.com/storytold/wordcraft", rev = "5d658dc033f3139926839bffd6ae0eef558c210c" }
+wordcraft-pdf = { git = "https://github.com/storytold/wordcraft", rev = "5d658dc033f3139926839bffd6ae0eef558c210c" }
+getrandom = { version = "0.3", features = ["wasm_js"] }
+
+[patch.crates-io]
+krilla = { git = "https://github.com/storytold/craft-libs", rev = "93dac78c93a7f1fd66e2022edeb089233b1dc45a" }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

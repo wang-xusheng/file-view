@@ -1,0 +1,20 @@
+{
+  "name": "word-pdf-lite",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/word_pdf_lite.js",
+  "types": "./dist/word_pdf_lite.d.ts",
+  "files": ["dist/word_pdf_lite*", "dist/worker.js", "prepare-fonts.py", "third-party-licenses.tar.gz"],
+  "scripts": {
+    "build": "wasm-pack build --target web --out-dir dist --no-pack --no-opt --locked && node -e \"require('node:fs').copyFileSync('worker.js', 'dist/worker.js')\""
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/word_pdf_lite.d.ts",
+      "import": "./dist/word_pdf_lite.js"
+    },
+    "./worker.js": "./dist/worker.js",
+    "./word_pdf_lite_bg.wasm": "./dist/word_pdf_lite_bg.wasm"
+  }
+}
