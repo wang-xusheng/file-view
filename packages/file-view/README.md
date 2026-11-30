@@ -1,51 +1,62 @@
 # @luo-luo/file-view
 
-[![npm 版本](https://img.shields.io/npm/v/@luo-luo/file-view)](https://www.npmjs.com/package/@luo-luo/file-view) · [在线文档与示例](https://wang-xusheng.github.io/file-view/) · [GitHub 源码](https://github.com/wang-xusheng/file-view)
+[在线示例](https://wang-xusheng.github.io/file-view/) · [GitHub](https://github.com/wang-xusheng/file-view) · [MIT 许可证](https://github.com/wang-xusheng/file-view/blob/master/LICENSE)
 
-基于 React 的文件预览组件库。
+在 React 页面中预览 PDF、Word、Outlook 邮件、图片和表格。每种格式有独立的组件，均从 `@luo-luo/file-view` 具名导出，并附带 TypeScript 类型。
 
-| 文件类型 | 内部依赖 | 预览组件 |
-|--------|---------|---------|
-| .pdf | react-pdf、pdf.js | PdfView |
-| .docx、.doc | word-pdf-lite | [WordView](https://wang-xusheng.github.io/file-view/WordView.html) |
-| .msg | msg-parser-wasm | MsgView |
-| (.avif、 .webp、 .png、 .jpg、 .jpeg...)及.heic | fabric、libheif | ImageView |
-| .xlsx、.csv | exceljs、@univerjs | ExcelView |
+## 快速开始
 
-## 安装
+在已有 `react` 和 `react-dom` 的项目中安装：
 
 ```bash
 npm install @luo-luo/file-view
-# 或使用 pnpm
-pnpm add @luo-luo/file-view
+# 或 pnpm add @luo-luo/file-view
 ```
 
-## 使用
+下面的例子会读取应用提供的 `/files/report.docx`，在浏览器中转换并展示。引入组件样式，并为预览容器指定高度：
 
 ```tsx
-import { PdfView } from '@luo-luo/file-view';
+import { WordView } from '@luo-luo/file-view';
 import '@luo-luo/file-view/index.css';
 
-<div style={{ width: '600px', height: '800px' }}>
-  <PdfView
-    url="https://example.com/document.pdf"
-    fileName="document.pdf"
-    leftDom={<span>合同预览</span>}
-  />
-</div>
+export default function ReportPreview() {
+  return (
+    <div style={{ height: '75vh' }}>
+      <WordView url="/files/report.docx" fileName="报告.docx" leftDom="报告预览" />
+    </div>
+  );
+}
 ```
 
-## API
+## 选择组件
 
-| 属性 | 类型 | 说明 |
-|------|------|------|
-| `url` | `string` | 文件地址 |
-| `fileName` | `string` | 文件名，用于下载默认名称及弹窗标题 |
-| `leftDom` | `React.ReactNode` | 工具栏左侧自定义内容 |
+| 组件 | 输入 | 示例 |
+| --- | --- | --- |
+| `PdfView` | PDF | [缩放、旋转与全屏阅读](https://wang-xusheng.github.io/file-view/PdfView.html) |
+| `WordView` | DOCX、Word 97–2003 二进制 DOC | [切换 DOC/DOCX、选择本地文件、下载 PDF](https://wang-xusheng.github.io/file-view/WordView.html) |
+| `MsgView` | Outlook MSG | [查看发件人、收件人、正文和附件](https://wang-xusheng.github.io/file-view/MsgView.html) |
+| `ImageView` | 浏览器支持的图片及 HEIC | [AVIF 和 HEIC 预览](https://wang-xusheng.github.io/file-view/ImageView.html) |
+| `ExcelView` | XLSX、CSV | [多工作表与 CSV 预览](https://wang-xusheng.github.io/file-view/ExcelView.html) |
 
-## 开发
+## 属性
 
-在[工作区根目录](https://github.com/wang-xusheng/file-view#开发)执行 `pnpm run build:file-view` 构建本包及所需的 MSG 和 Word 转换模块，或 `pnpm run doc` 启动示例站。
+| 属性 | 类型 | 作用 |
+| --- | --- | --- |
+| `url` | `string` | 要读取的文件地址。`ImageView`、`MsgView`、`WordView` 必填。 |
+| `fileName` | `string` | 可选的原始文件名，建议保留扩展名。PDF 的 Blob URL 识别和 CSV 解析会用到它。 |
+| `leftDom` | `React.ReactNode` | 工具栏左侧的自定义内容，例如文件标题。 |
+| `downloadAction` | `React.ReactNode` | 仅 `PdfView`：替换默认下载按钮。 |
+| `workerUrl` | `string` | 仅 `WordView`：自行部署转换器时指定 Worker 地址；默认使用包内资源。 |
 
-## License
-MIT
+组件对应的属性类型也可直接导入，例如 `import type { WordViewProps } from '@luo-luo/file-view'`。
+
+## 文件地址与运行环境
+
+- **PDF：** 普通 URL 需要以 `.pdf` 结尾。若下载地址不带扩展名或带签名查询参数，可先取回 Blob，用 `URL.createObjectURL(blob)` 生成地址，并传入以 `.pdf` 结尾的 `fileName`。切换文件或卸载组件后，用 `URL.revokeObjectURL` 释放自己创建的地址。
+- **CSV：** `ExcelView` 优先按 `fileName` 后缀选择解析方式，未传时才检查 URL。文件接口没有扩展名时，请显式传入如 `fileName="销售明细.csv"`。
+- **Word：** 默认转换器需要浏览器支持模块 Worker 和 `DecompressionStream('gzip')`，构建工具需能处理 `new URL(..., import.meta.url)` 资源。字体按需加载；使用替代字体时，换行和分页可能与 Word 原稿不同。密码保护的文档及改名为 `.doc` 的 RTF 不受支持。
+- **网络访问：** 跨域读取文件需要文件服务器允许 CORS。`PdfView` 默认从 jsDelivr 加载 PDF.js Worker 等资源；`WordView` 转换后也使用 `PdfView` 展示。
+
+## 开源协议
+
+本包的原创代码采用 [MIT 许可证](https://github.com/wang-xusheng/file-view/blob/master/packages/file-view/LICENSE)。第三方库和字体保留各自许可；Word 转换器的依赖许可随包提供于 `dist/word-pdf/third-party-licenses.tar.gz`。

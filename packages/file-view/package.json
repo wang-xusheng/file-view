@@ -1,6 +1,7 @@
 {
   "name": "@luo-luo/file-view",
   "version": "0.1.1",
+  "license": "MIT",
   "description": "React components for previewing Word, PDF, Outlook MSG, images and spreadsheets in the browser.",
   "homepage": "https://wang-xusheng.github.io/file-view/",
   "repository": {
