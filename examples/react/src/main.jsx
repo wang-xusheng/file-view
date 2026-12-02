@@ -9,6 +9,7 @@ import {
 } from "@luo-luo/file-view";
 import "@luo-luo/file-view/index.css";
 import study from "./samples/torus-study.docx.b64?raw";
+import { LinkForm, LinkedMessage } from "./LinkForm";
 import "./style.css";
 
 const demoBase = "https://wang-xusheng.github.io/file-view/";
@@ -53,21 +54,23 @@ function FileMark({ name }) {
 
 function App() {
   const [sample, setSample] = useState(examples[0]);
-  const [localFile, setLocalFile] = useState(null);
+  const [openedFile, setOpenedFile] = useState(null);
+  const [showLinkForm, setShowLinkForm] = useState(false);
   const [error, setError] = useState("");
   useEffect(
     () => () => {
-      if (localFile) URL.revokeObjectURL(localFile.url);
+      if (openedFile) URL.revokeObjectURL(openedFile.url);
     },
-    [localFile],
+    [openedFile],
   );
 
-  const file = localFile ?? sample;
+  const file = openedFile ?? sample;
   const url = file.url ?? demoBase + file.name;
   const Viewer = formats[extension(file.name)];
   function openSample(item) {
+    setShowLinkForm(false);
     setSample(item);
-    setLocalFile(null);
+    setOpenedFile(null);
     setError("");
   }
   function selectFile(event) {
@@ -80,10 +83,15 @@ function App() {
       );
       return;
     }
+    openFile(picked);
+  }
+  function openFile(picked, message, source = "本地文件") {
     setError("");
-    setLocalFile({
+    setShowLinkForm(false);
+    setOpenedFile({
       name: picked.name,
-      title: picked.name,
+      source,
+      message,
       url: URL.createObjectURL(picked),
     });
   }
@@ -126,21 +134,41 @@ function App() {
             </h1>
             <p>翻阅示例，或打开自己的文件。本地文件仅在浏览器内处理。</p>
           </div>
-          <label className="open-file">
-            <span className="plus" aria-hidden="true">
-              ＋
-            </span>
-            打开本地文件
-            <input
-              type="file"
-              aria-label="打开本地文件"
-              accept={Object.keys(formats)
-                .map((type) => "." + type)
-                .join(",")}
-              onChange={selectFile}
-            />
-          </label>
+          <div className="open-actions">
+            <button
+              type="button"
+              className="open-link"
+              aria-expanded={showLinkForm}
+              aria-controls="link-form"
+              onClick={() => {
+                setShowLinkForm(!showLinkForm);
+                setError("");
+              }}
+            >
+              打开链接
+            </button>
+            <label className="open-file">
+              <span className="plus" aria-hidden="true">
+                ＋
+              </span>
+              打开本地文件
+              <input
+                type="file"
+                aria-label="打开本地文件"
+                accept={Object.keys(formats)
+                  .map((type) => "." + type)
+                  .join(",")}
+                onChange={selectFile}
+              />
+            </label>
+          </div>
         </div>
+        {showLinkForm && (
+          <LinkForm
+            onCancel={() => setShowLinkForm(false)}
+            onOpen={(picked, message) => openFile(picked, message, "链接文件")}
+          />
+        )}
         {error && (
           <p className="error" role="alert">
             {error}
@@ -157,7 +185,7 @@ function App() {
                 <button
                   key={item.name}
                   className="file-row"
-                  aria-pressed={!localFile && sample === item}
+                  aria-pressed={!openedFile && sample === item}
                   onClick={() => openSample(item)}
                 >
                   <FileMark name={item.name} />
@@ -168,16 +196,16 @@ function App() {
             <select
               className="file-select"
               aria-label="切换示例文件"
-              value={localFile ? "" : sample.name}
+              value={openedFile ? "" : sample.name}
               onChange={(event) =>
                 openSample(
                   examples.find((item) => item.name === event.target.value),
                 )
               }
             >
-              {localFile && (
+              {openedFile && (
                 <option value="" disabled>
-                  正在阅读本地文件
+                  正在阅读{openedFile.source}
                 </option>
               )}
               {examples.map((item) => (
@@ -189,16 +217,20 @@ function App() {
           </aside>
           <section className="reader" aria-label="文件预览">
             <div className="viewer">
-              <Viewer
-                key={url}
-                url={url}
-                fileName={file.name}
-                leftDom={
-                  <span className="filename" title={file.name}>
-                    {file.name}
-                  </span>
-                }
-              />
+              {openedFile?.message ? (
+                <LinkedMessage message={openedFile.message} file={openedFile} />
+              ) : (
+                <Viewer
+                  key={url}
+                  url={url}
+                  fileName={file.name}
+                  leftDom={
+                    <span className="filename" title={file.name}>
+                      {file.name}
+                    </span>
+                  }
+                />
+              )}
             </div>
           </section>
         </div>
