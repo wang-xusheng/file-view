@@ -1,6 +1,6 @@
 # file-view
 
-[在线示例](https://wang-xusheng.github.io/file-view/) · [在线沙盒](https://stackblitz.com/github/wang-xusheng/file-view/tree/8e29712bc58c5ece38c6cefadc4f3479a939e7f2/examples/react?file=src%2Fmain.jsx) · [npm 包](https://www.npmjs.com/package/@luo-luo/file-view) · [MIT 许可证](LICENSE)
+[在线示例](https://wang-xusheng.github.io/file-view/) · [在线沙盒](https://stackblitz.com/github/wang-xusheng/file-view/tree/01bb604eb09cc98a1d0b411277f4cbe661c06935/examples/react?file=src%2Fmain.jsx) · [npm 包](https://www.npmjs.com/package/@luo-luo/file-view) · [MIT 许可证](LICENSE)
 
 `@luo-luo/file-view` 是一组 React 文件预览组件。按附件格式选一个组件，传入文件地址，就能在页面内阅读合同、查看邮件或切换工作表。Word 文档在浏览器的 Web Worker 中转为 PDF，无需部署文档转换服务。
 
@@ -40,11 +40,11 @@ export default function ReportPreview() {
 
 ## 在线沙盒
 
-[![文件阅览室预览：左侧选择样例，右侧阅读带环面插图的 Word 手记，点击进入沙盒](docs/images/reading-room.png)](https://stackblitz.com/github/wang-xusheng/file-view/tree/8e29712bc58c5ece38c6cefadc4f3479a939e7f2/examples/react?file=src%2Fmain.jsx)
+[![文件阅览室预览：左侧选择样例，右侧阅读带环面插图的 Word 手记，点击进入沙盒](docs/images/reading-room.png)](https://stackblitz.com/github/wang-xusheng/file-view/tree/01bb604eb09cc98a1d0b411277f4cbe661c06935/examples/react?file=src%2Fmain.jsx)
 
-[在 StackBlitz 中打开并编辑](https://stackblitz.com/github/wang-xusheng/file-view/tree/8e29712bc58c5ece38c6cefadc4f3479a939e7f2/examples/react?file=src%2Fmain.jsx) · [查看示例源码](examples/react/README.md)
+[在 StackBlitz 中打开并编辑](https://stackblitz.com/github/wang-xusheng/file-view/tree/01bb604eb09cc98a1d0b411277f4cbe661c06935/examples/react?file=src%2Fmain.jsx) · [查看示例源码](examples/react/README.md)
 
-从目录选择示例，或打开自己的附件。首次进入沙盒需要等待依赖安装。
+从目录选择示例，打开本地附件，或点击「打开链接」粘贴文件直链。跨域链接需由文件服务器允许读取（CORS）。首次进入沙盒需要等待依赖安装。
 
 ## 开发
 
