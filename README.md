@@ -1,6 +1,6 @@
 # file-view
 
-[在线示例](https://wang-xusheng.github.io/file-view/) · [在线沙盒](https://stackblitz.com/fork/github/wang-xusheng/file-view/tree/master/examples/react?file=src%2Fmain.jsx) · [npm 包](https://www.npmjs.com/package/@luo-luo/file-view) · [MIT 许可证](LICENSE)
+[在线示例](https://wang-xusheng.github.io/file-view/) · [在线沙盒](https://stackblitz.com/fork/github/wang-xusheng/file-view/tree/docs-online-sandbox/examples/react?file=src%2Fmain.jsx) · [npm 包](https://www.npmjs.com/package/@luo-luo/file-view) · [MIT 许可证](LICENSE)
 
 `@luo-luo/file-view` 是一组 React 文件预览组件。按附件格式选一个组件，传入文件地址，就能在页面内阅读合同、查看邮件或切换工作表。Word 文档在浏览器的 Web Worker 中转为 PDF，无需部署文档转换服务。
 
@@ -16,7 +16,7 @@
 
 ## 在线沙盒
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/fork/github/wang-xusheng/file-view/tree/master/examples/react?file=src%2Fmain.jsx)
+[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/fork/github/wang-xusheng/file-view/tree/docs-online-sandbox/examples/react?file=src%2Fmain.jsx)
 
 在浏览器中直接运行和编辑 React 示例，切换 DOCX、DOC、PDF、XLSX、CSV 和图片样例，也可以选择本地文件体验预览。本地文件不会由示例上传。
 
