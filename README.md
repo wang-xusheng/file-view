@@ -1,8 +1,16 @@
 # file-view
 
-[在线示例](https://wang-xusheng.github.io/file-view/) · [在线沙盒](https://stackblitz.com/fork/github/wang-xusheng/file-view/tree/a7325bae038258bba8a965199e119cd863696605/examples/react?file=src%2Fmain.jsx) · [npm 包](https://www.npmjs.com/package/@luo-luo/file-view) · [MIT 许可证](LICENSE)
+[在线示例](https://wang-xusheng.github.io/file-view/) · [在线沙盒](https://stackblitz.com/fork/github/wang-xusheng/file-view/tree/8e29712bc58c5ece38c6cefadc4f3479a939e7f2/examples/react?file=src%2Fmain.jsx) · [npm 包](https://www.npmjs.com/package/@luo-luo/file-view) · [MIT 许可证](LICENSE)
 
 `@luo-luo/file-view` 是一组 React 文件预览组件。按附件格式选一个组件，传入文件地址，就能在页面内阅读合同、查看邮件或切换工作表。Word 文档在浏览器的 Web Worker 中转为 PDF，无需部署文档转换服务。
+
+## 在线沙盒
+
+[![文件阅览室预览：左侧选择样例，右侧阅读带环面插图的 Word 手记，点击进入沙盒](docs/images/reading-room.png)](https://stackblitz.com/fork/github/wang-xusheng/file-view/tree/8e29712bc58c5ece38c6cefadc4f3479a939e7f2/examples/react?file=src%2Fmain.jsx)
+
+[在 StackBlitz 中打开并编辑](https://stackblitz.com/fork/github/wang-xusheng/file-view/tree/8e29712bc58c5ece38c6cefadc4f3479a939e7f2/examples/react?file=src%2Fmain.jsx) · [查看示例源码](examples/react/README.md)
+
+选择左侧的示例文件，或打开自己的附件。首次进入沙盒需要等待依赖安装。
 
 ## 支持哪些文件？
 
@@ -13,14 +21,6 @@
 | Outlook 邮件（`.msg`） | [MsgView](https://wang-xusheng.github.io/file-view/MsgView.html) | 阅读邮件头和正文，查看附件 |
 | 图片（PNG、JPEG、WebP、AVIF、HEIC 等） | [ImageView](https://wang-xusheng.github.io/file-view/ImageView.html) | 缩放、旋转；HEIC 使用 libheif 解码 |
 | 表格（`.xlsx`、`.csv`） | [ExcelView](https://wang-xusheng.github.io/file-view/ExcelView.html) | 切换工作表，查看单元格样式和合并区域，或阅读 CSV 数据 |
-
-## 在线沙盒
-
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/fork/github/wang-xusheng/file-view/tree/a7325bae038258bba8a965199e119cd863696605/examples/react?file=src%2Fmain.jsx)
-
-在浏览器中直接运行和编辑 React 示例，切换 DOCX、DOC、PDF、XLSX、CSV 和图片样例，也可以选择本地文件体验预览。本地文件不会由示例上传。
-
-沙盒使用已发布的 npm 包，无需安装 Rust 或编译 WASM；首次打开会安装依赖、预构建并自动启动，可能需要等待一段时间。建议使用桌面版 Chrome 或 Edge。[查看示例源码与本地运行说明](examples/react/README.md)。
 
 ## 在 React 项目中使用
 
