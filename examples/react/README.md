@@ -2,9 +2,9 @@
 
 使用已发布的 `@luo-luo/file-view@0.1.2`，在 React + Vite 中预览 Word、PDF、表格、Outlook MSG 和图片。示例不依赖仓库的其他目录，无需安装 Rust 或编译 WASM。
 
-- 内置 DOCX、DOC、PDF、XLSX、CSV 和 AVIF 样例。
+- 默认打开带曲面插图的 Word 手记。宽屏可从左侧目录切换文件，窄屏使用顶部选择框。
 - 选择本地文件即可体验对应组件；本示例不会上传所选文件。
-- 修改 `src/main.jsx` 可尝试组件属性；样例文件从项目的 GitHub Pages 示例站加载，避免沙盒导入时丢失二进制文件。
+- 修改 `src/main.jsx` 可尝试组件属性；默认 Word 手记以 Base64 随示例提供，避免 StackBlitz 导入时丢失二进制文件。其余样例仍从项目的 GitHub Pages 站点加载。
 - Word 工具栏支持下载原文件或转换后的 PDF。
 
 ## 本地运行
