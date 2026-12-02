@@ -4,7 +4,7 @@
 
 - 内置 DOCX、DOC、PDF、XLSX、CSV 和 AVIF 样例。
 - 选择本地文件即可体验对应组件；本示例不会上传所选文件。
-- 修改 `src/main.jsx` 可尝试组件属性；样例位于 `public/`。
+- 修改 `src/main.jsx` 可尝试组件属性；样例文件从项目的 GitHub Pages 示例站加载，避免沙盒导入时丢失二进制文件。
 - Word 工具栏支持下载原文件或转换后的 PDF。
 
 ## 本地运行
@@ -25,7 +25,7 @@ npm run preview
 
 ## 运行说明
 
-首次启动需下载 npm 依赖；预览时还会加载 Worker、WASM、字体及 PDF.js 的 CDN 资源。此沙盒需要联网，建议使用桌面版 Chrome 或 Edge 打开 StackBlitz。
+首次启动需下载 npm 依赖并预构建，可能需要等待一段时间；预览时还会加载 Worker、WASM、字体及 PDF.js 的 CDN 资源。此沙盒需要联网，建议使用桌面版 Chrome 或 Edge 打开 StackBlitz。
 
 `vite.config.js` 为组件依赖提供 Node 内置模块的浏览器兼容实现，并保留组件包的 Worker/WASM 相对路径。示例将 `@univerjs/icons` 固定到兼容 Univer 0.24 的版本。
 

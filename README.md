@@ -20,7 +20,7 @@
 
 在浏览器中直接运行和编辑 React 示例，切换 DOCX、DOC、PDF、XLSX、CSV 和图片样例，也可以选择本地文件体验预览。本地文件不会由示例上传。
 
-沙盒使用已发布的 npm 包，无需安装 Rust 或编译 WASM；首次打开会安装依赖并自动启动。建议使用桌面版 Chrome 或 Edge。[查看示例源码与本地运行说明](examples/react/README.md)。
+沙盒使用已发布的 npm 包，无需安装 Rust 或编译 WASM；首次打开会安装依赖、预构建并自动启动，可能需要等待一段时间。建议使用桌面版 Chrome 或 Edge。[查看示例源码与本地运行说明](examples/react/README.md)。
 
 ## 在 React 项目中使用
 

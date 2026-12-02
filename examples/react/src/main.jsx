@@ -45,7 +45,9 @@ function App() {
 
   const example = examples.find((item) => item.name === exampleName);
   const name = localFile?.name ?? example.name;
-  const url = localFile?.url ?? `/${example.name}`;
+  const url =
+    localFile?.url ??
+    `https://wang-xusheng.github.io/file-view/${example.name}`;
   const Viewer = localFile?.component ?? example.component;
 
   function selectFile(event) {
