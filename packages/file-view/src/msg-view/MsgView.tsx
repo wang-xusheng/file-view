@@ -1,8 +1,7 @@
-import React, { useState } from 'react'
-/* eslint-disable */
+import React from 'react'
 import { parse_msg_file } from 'msg-parser-wasm'
-import {  Button, Spin } from 'antd'
-import { DownloadOutlined, FileZipOutlined } from '@ant-design/icons'
+import { IconButton, Spinner, Toolbar } from '../components/Controls'
+import { Icon } from '../components/Icon'
 import { downloadFile } from '../utils'
 import { useRequest } from 'ahooks'
 import dayjs from 'dayjs'
@@ -51,7 +50,6 @@ function formatSentTime(timeStr: string): string {
 
 const MsgView: React.FC<MsgViewProps> = (props) => {
   const { url, fileName, leftDom } = props
-  const [isFullscreen, setIsFullscreen] = useState(false)
 
   const { data: msgData, loading } = useRequest(
     async () => {
@@ -126,73 +124,66 @@ const MsgView: React.FC<MsgViewProps> = (props) => {
   const hasAttachments = msgData?.attachments?.length
 
   return (
-    <div className="msg-view">
-      {/* 工具栏 */}
-      <div className="msg-view-tools">
-        <div className="msg-view-tools-left">{leftDom}</div>
-        <div className="msg-view-tools-right">
-          <Button
-            size="small"
-            type="text"
-            icon={<DownloadOutlined />}
-            onClick={() => url && downloadFile(url, fileName)}
-          />
+    <div className="fv-msg-view">
+      <Toolbar left={leftDom}>
+        <div className="fv-button-group">
+          <IconButton icon="download" label="下载邮件" disabled={!url} onClick={() => downloadFile(url, fileName)} />
         </div>
-      </div>
+      </Toolbar>
 
       {/* 正文区域 */}
-      <div className="msg-view-body">
+      <div className="fv-msg-view-body">
         {!msgData && loading && (
-          <div className="msg-view-loading">
-            <Spin />
+          <div className="fv-msg-view-loading">
+            <Spinner />
           </div>
         )}
 
         {msgData && (
-          <div className="msg-view-card">
-            <div className="msg-view-card-inner">
+          <div className="fv-msg-view-card">
+            <div className="fv-msg-view-card-inner">
               {/* 主题 */}
-              <div className="msg-view-subject">
+              <div className="fv-msg-view-subject">
                 <h1>{`邮件标题：${msgData.subject || '（无主题）'}`}</h1>
               </div>
 
               {/* 发件人 / 收件人 / 时间 */}
-              <div className="msg-view-meta">
-                <div className="msg-view-meta-row">
-                  <span className="msg-view-meta-label">发件人</span>
-                  <span className="msg-view-meta-value">
+              <div className="fv-msg-view-meta">
+                <div className="fv-msg-view-meta-row">
+                  <span className="fv-msg-view-meta-label">发件人</span>
+                  <span className="fv-msg-view-meta-value">
                     {msgData.sender_name || msgData.sender_email || '—'}
                     {msgData.sender_email && (
-                      <span className="msg-view-meta-email">&lt;{msgData.sender_email}&gt;</span>
+                      <span className="fv-msg-view-meta-email">&lt;{msgData.sender_email}&gt;</span>
                     )}
                   </span>
                 </div>
 
                 {msgData.recipients && msgData.recipients.length > 0 && (
-                  <div className="msg-view-meta-row">
-                    <span className="msg-view-meta-label">收件人</span>
-                    <span className="msg-view-meta-value">{msgData.recipients.join(', ')}</span>
+                  <div className="fv-msg-view-meta-row">
+                    <span className="fv-msg-view-meta-label">收件人</span>
+                    <span className="fv-msg-view-meta-value">{msgData.recipients.join(', ')}</span>
                   </div>
                 )}
 
                 {msgData.cc_recipients && msgData.cc_recipients.length > 0 && (
-                  <div className="msg-view-meta-row">
-                    <span className="msg-view-meta-label">抄送</span>
-                    <span className="msg-view-meta-value">{msgData.cc_recipients.join(', ')}</span>
+                  <div className="fv-msg-view-meta-row">
+                    <span className="fv-msg-view-meta-label">抄送</span>
+                    <span className="fv-msg-view-meta-value">{msgData.cc_recipients.join(', ')}</span>
                   </div>
                 )}
 
-                <div className="msg-view-meta-row">
-                  <span className="msg-view-meta-label">时间</span>
-                  <span className="msg-view-meta-value">{formatSentTime(msgData.sent_time || '')}</span>
+                <div className="fv-msg-view-meta-row">
+                  <span className="fv-msg-view-meta-label">时间</span>
+                  <span className="fv-msg-view-meta-value">{formatSentTime(msgData.sent_time || '')}</span>
                 </div>
               </div>
 
               {/* 正文 */}
               {(msgData.body_html?.trim() || msgData.body_text?.trim()) && (
                 <>
-                  <div className="msg-view-body-label">邮件正文</div>
-                  <div className="msg-view-body-content">
+                  <div className="fv-msg-view-body-label">邮件正文</div>
+                  <div className="fv-msg-view-body-content">
                     {msgData.body_html?.trim() ? (
                       <div dangerouslySetInnerHTML={{ __html: msgData.body_html }} />
                     ) : (
@@ -204,21 +195,20 @@ const MsgView: React.FC<MsgViewProps> = (props) => {
 
               {/* 附件列表 */}
               {hasAttachments ? (
-                <div className="msg-view-attachments">
-                  <div className="msg-view-attachments-title">
+                <div className="fv-msg-view-attachments">
+                  <div className="fv-msg-view-attachments-title">
                     附件 ({msgData.attachments?.length || 0})
                   </div>
-                  <div className="msg-view-attachments-list">
+                  <div className="fv-msg-view-attachments-list">
                     {msgData.attachments?.map((att, i) => (
-                      <div key={i} className="msg-view-attachment-item" title={att.filename}>
-                        <div className="msg-view-attachment-info">
-                          <FileZipOutlined className="msg-view-attachment-icon" />
+                      <div key={i} className="fv-msg-view-attachment-item" title={att.filename}>
+                        <div className="fv-msg-view-attachment-info">
+                          <Icon name="archive" />
                           <span>{att.filename}</span>
                         </div>
-                        <Button
-                          icon={<DownloadOutlined />}
-                          size="small"
-                          type="link"
+                        <IconButton
+                          icon="download"
+                          label={`下载附件 ${att.filename || ''}`}
                           onClick={() => downloadFile(att.data as string, att.filename || '')}
                         />
                       </div>

@@ -2,16 +2,8 @@ import React, { useState, useCallback, useRef, useEffect, useMemo } from 'react'
 import { Document, Page, pdfjs } from 'react-pdf'
 import LazyPage from './LazyPage'
 
-import { Button, Modal, Spin } from 'antd'
-import {
-  DownloadOutlined,
-  FullscreenExitOutlined,
-  FullscreenOutlined,
-  RotateLeftOutlined,
-  RotateRightOutlined,
-  ZoomInOutlined,
-  ZoomOutOutlined,
-} from '@ant-design/icons'
+import { IconButton, Spinner, Toolbar, usePreviewDialog, ViewControls } from '../components/Controls'
+import { Dialog } from '../components/Dialog'
 import unknowFile from '../assets/img/unknow-file.svg'
 import 'react-pdf/dist/Page/AnnotationLayer.css'
 import 'react-pdf/dist/Page/TextLayer.css'
@@ -62,7 +54,7 @@ const PdfView: React.FC<PdfViewProps> = (props) => {
   const [error, setError] = useState<string | null>(null)
   const containerRef = useRef<HTMLDivElement>(null)
   const attachViewRef = useRef<HTMLDivElement>(null)
-  const [isFullscreen, setIsFullscreen] = useState(false)
+  const preview = usePreviewDialog()
   const attachViewWidth = useSize(attachViewRef)?.width
   const isBlobPdf = !!url?.startsWith('blob:') && !!fileName?.toLowerCase().endsWith('.pdf')
   const ispdf = isBlobPdf || url?.split('.').pop()?.toLowerCase() === 'pdf'
@@ -154,91 +146,39 @@ const PdfView: React.FC<PdfViewProps> = (props) => {
   }, [])
 
   const viewer = (
-    <div className="pdf-view" ref={attachViewRef}>
-      {/* --- 控制栏 --- */}
-      <div className="pdf-view-tools">
-        <div className="pdf-view-tools-left">{leftDom}</div>
-        <div className="pdf-view-tools-right">
-          <div className="rotate-buttons btn-28">
-            {downloadAction ?? <Button
-              size="small"
-              type="text"
-              icon={<DownloadOutlined />}
-              aria-label="下载 PDF"
-              title="下载 PDF"
-              onClick={() => url && downloadFile(url, fileName)}
-            />}
-          </div>
-          <div className="zoom-buttons">
-            <Button
-              disabled={!ispdf}
-              size="small"
-              type="text"
-              icon={<ZoomOutOutlined />}
-              onClick={() => changeScale(-0.1)}
-            />
-            <span className="zoom-percent">
-              {`${Math.round(scale * 100)}%`}
-            </span>
-            <Button
-              disabled={!ispdf}
-              size="small"
-              type="text"
-              icon={<ZoomInOutlined />}
-              onClick={() => changeScale(0.1)}
-            />
-          </div>
-          <div className="rotate-buttons btn-54">
-            <Button
-              disabled={!ispdf}
-              size="small"
-              type="text"
-              icon={<RotateLeftOutlined />}
-              onClick={() => changeRotation(-90)}
-            />
-            <Button
-              disabled={!ispdf}
-              size="small"
-              type="text"
-              icon={<RotateRightOutlined />}
-              onClick={() => changeRotation(90)}
-            />
-          </div>
-          <div className="rotate-buttons btn-28">
-            <Button
-              disabled={!ispdf}
-              size="small"
-              type="text"
-              icon={isFullscreen ? <FullscreenExitOutlined /> : <FullscreenOutlined />}
-              onClick={() => setIsFullscreen(!isFullscreen)}
-            />
-          </div>
+    <div className="fv-pdf-view" ref={attachViewRef}>
+      <Toolbar left={leftDom}>
+        <div className="fv-button-group">
+          {downloadAction ?? <IconButton icon="download" label="下载 PDF"
+            disabled={!url} onClick={() => url && downloadFile(url, fileName)} />}
         </div>
-      </div>
+        <ViewControls percent={Math.round(scale * 100)} disabled={!ispdf} preview={preview}
+          onZoom={direction => changeScale(direction * 0.1)} onRotate={changeRotation} />
+      </Toolbar>
 
       {/* --- PDF 显示区 --- */}
-      <div className="pdf-container">
+      <div className="fv-pdf-container">
         <div
-          className="pdf-viewer-area"
+          className="fv-pdf-viewer-area"
           ref={containerRef}
           style={
             pageDimensions?.width
-              ? ({ '--page-width': `${pageDimensions.width}px` } as React.CSSProperties)
+              ? ({ '--fv-page-width': `${pageDimensions.width}px` } as React.CSSProperties)
               : undefined
           }
         >
-          {error && <div className="error-message">{error}</div>}
+          {error && <div role="alert">{error}</div>}
           {ispdf ? (
             <Document
               options={pdfOptions}
-              className="document-content"
+              className="fv-document-content"
               file={url}
               onLoadSuccess={onDocumentLoadSuccess}
               onLoadError={onDocumentLoadError}
               externalLinkTarget="_blank"
               loading={
-                <div className="document-loading">
-                  <Spin />
+                <div className="fv-document-loading">
+                  <Spinner />
                 </div>
               }
             >
@@ -246,7 +186,7 @@ const PdfView: React.FC<PdfViewProps> = (props) => {
                 <Page
                   pageNumber={1}
                   onLoadSuccess={onPageLoadSuccess}
-                  className="hidden-page"
+                  className="fv-hidden-page"
                 />
               )}
 
@@ -265,13 +205,13 @@ const PdfView: React.FC<PdfViewProps> = (props) => {
                 })}
             </Document>
           ) : (
-            <div className="unknown-file-container">
-              <img src={unknowFile} alt="unknow-file" />
-              <p className="unknown-file-title">文件无法预览</p>
+            <div className="fv-unknown-file">
+              <img src={unknowFile} alt="" />
+              <p className="fv-unknown-file-title">文件无法预览</p>
               {fileName && (
-                <p className="unknown-file-text">附件名称：{fileName}</p>
+                <p>附件名称：{fileName}</p>
               )}
-              <p className="unknown-file-text">点击上方「下载」可本地自行查看</p>
+              <p>点击上方「下载」可本地自行查看</p>
             </div>
           )}
         </div>
@@ -282,26 +222,24 @@ const PdfView: React.FC<PdfViewProps> = (props) => {
 
   return (
     <>
-      {!(isFullscreen && isBlobPdf) && viewer}
-      {isFullscreen && (
-        <Modal
-          open={isFullscreen}
-          onCancel={() => setIsFullscreen(false)}
+      {!(preview.fullscreen && isBlobPdf) && viewer}
+      {preview.fullscreen && (
+        <Dialog
+          onDismiss={preview.close}
           title={fileName || 'PDF 预览'}
-          width="80%"
-          footer={[
-            !isBlobPdf && <Button key="newTab" onClick={() => url && redirectToUrl(url, true)}>
+          footer={<>
+            {!isBlobPdf && <button type="button" className="fv-button" onClick={() => url && redirectToUrl(url, true)}>
               新标签页打开
-            </Button>,
-            <Button key="close" type="primary" onClick={() => setIsFullscreen(false)}>
+            </button>}
+            <button type="button" className="fv-button fv-button-primary" onClick={preview.close}>
               关闭
-            </Button>,
-          ]}
+            </button>
+          </>}
         >
           {isBlobPdf
-            ? <div style={{ height: 'calc(100vh - 300px)' }}>{viewer}</div>
-            : <iframe src={url} style={{ width: '100%', height: 'calc(100vh - 300px)', border: 'none' }} />}
-        </Modal>
+            ? viewer
+            : <iframe className="fv-pdf-frame" title={fileName || 'PDF 预览'} src={url} />}
+        </Dialog>
       )}
     </>
   )

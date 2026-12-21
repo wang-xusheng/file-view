@@ -1,219 +1,84 @@
-
-.pdf-view {
+.fv-pdf-view {
   position: relative;
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background-color: #fff;
-
-  // ---- 顶部工具栏 ----
-  .pdf-view-tools {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 48px;
-
-    .pdf-view-tools-left {
-      display: flex;
-      align-items: center;
-      flex: 1;
-      min-width: 0;
-    }
-
-    .pdf-view-tools-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-
-      // 公共按钮容器：下载、全屏、旋转
-      .rotate-buttons {
-        box-sizing: border-box;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        height: 28px;
-        border: 1px solid #e5e6eb;
-        border-radius: 6px;
-        overflow: hidden;
-        padding: 0 1px;
-
-        &.btn-28 {
-          width: 28px;
-        }
-
-        &.btn-54 {
-          width: 54px;
-          justify-content: space-between;
-        }
-      }
-
-      // 缩放比例按钮组
-      .zoom-buttons {
-        box-sizing: border-box;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        width: 91px;
-        height: 28px;
-        border: 1px solid #e5e6eb;
-        border-radius: 6px;
-        overflow: hidden;
-        padding: 0 1px;
-
-        .zoom-percent {
-          width: 37px;
-          font-size: 12px;
-          text-align: center;
-          user-select: none;
-          color: #1a1d26;
-        }
-      }
-    }
-  }
-
-  // ---- PDF 容器背景区 ----
-  .pdf-container {
-    position: relative;
-    box-sizing: border-box;
-    height: calc(100% - 48px);
-    padding: 2px;
-    background-color: #eef3ff;
-    border: 1px solid #eef3ff;
-    border-radius: 8px;
-    overflow: hidden;
-  }
-
-  // ---- 可滚动的 PDF 查看区 ----
-  .pdf-viewer-area {
-    box-sizing: border-box;
-    width: 100%;
-    height: 100%;
-    overflow: scroll;
-    // 滚动条两边占位
-    scrollbar-gutter: stable both-edges;
-
-    // 错误提示
-    .error-message {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      font-size: 14px;
-      color: #f53f3f;
-    }
-
-    // 加载中占位
-    .document-loading {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100px;
-      height: 100px;
-      margin: 0 auto;
-    }
-
-    // 用于获取首页尺寸的隐藏页（不占布局）
-    .hidden-page {
-      width: 0;
-      height: 0;
-      overflow: hidden;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .document-content {
-      width: var(--page-width);
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-
-      .page-placeholder .placeholder-content {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-    }
-  }
-
-  // ---- 未知文件占位 ----
-  .unknown-file-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 100%;
-
-    .unknown-file-title {
-      margin: 16px 0 4px;
-      font-size: 18px;
-      font-weight: 600;
-      color: #1a1d26;
-    }
-
-    .unknown-file-text {
-      margin: 0;
-      font-size: 14px;
-      line-height: 22px;
-      color: #7c87a6;
-    }
-  }
-
-  // ---- 滚动条样式 ----
-  /* Chrome, Edge, and Safari */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  background: var(--fv-surface, #fff);
 }
 
-::-webkit-scrollbar-thumb,
-::-webkit-scrollbar-track {
-  border-radius: 999px;
+.fv-pdf-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
 }
 
-::-webkit-scrollbar-thumb {
-  background-clip: content-box;
-  // box-shadow: inset 0 0 0 5px rgb(0 0 0 / 20%);
-  background-color: #c0c3cc;
+.fv-pdf-container {
+  position: relative;
+  box-sizing: border-box;
+  height: calc(100% - 48px);
+  padding: 2px;
+  background: var(--fv-background, #eef3ff);
+  border-radius: 8px;
+  overflow: hidden;
 }
 
-::-webkit-scrollbar-corner {
-  background: transparent;
-}
+.fv-pdf-viewer-area {
+  height: 100%;
+  overflow: auto;
+  scrollbar-gutter: stable both-edges;
+  scrollbar-width: thin;
+  scrollbar-color: #c0c3cc transparent;
 
-/* Firefox */
-@-moz-document url-prefix() {
-  * {
-    scrollbar-width: thin;
-    scrollbar-color: #c0c3cc transparent;
+  > [role='alert'] {
+    padding: 24px;
+    text-align: center;
+    color: #f53f3f;
   }
 }
+
+.fv-document-loading,
+.fv-page-loading {
+  display: grid;
+  place-items: center;
 }
 
-// ---- 自定义按钮基础样式（覆盖组件库默认） ----
-// .custom-button-base-style {
-//   display: flex;
-//   align-items: center;
-//   justify-content: center;
-//   color: #7c87a6;
-//   background: transparent;
-//   border: none;
-//   box-shadow: none;
-//   cursor: pointer;
-//   transition: color 0.2s;
+.fv-document-loading {
+  height: 100px;
+}
 
-//   &:hover:not(:disabled) {
-//     color: #2660ff;
-//     background: transparent;
-//   }
+.fv-hidden-page {
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
 
-//   &:disabled {
-//     color: #c9cdd4;
-//     cursor: not-allowed;
-//   }
-// }
+.fv-document-content {
+  width: var(--fv-page-width);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
 
+.fv-unknown-file {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  font-size: 14px;
+  line-height: 22px;
+  color: #7c87a6;
 
+  p { margin: 0; }
 
+  .fv-unknown-file-title {
+    margin: 16px 0 4px;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--fv-text, #1a1d26);
+  }
+}

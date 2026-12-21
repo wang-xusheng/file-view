@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
-import { Button, Dropdown, Spin } from 'antd'
-import { DownloadOutlined } from '@ant-design/icons'
+import { IconButton, Spinner, Toolbar } from '../components/Controls'
+import { DownloadMenu } from './DownloadMenu'
 import PdfView from '../pdf-view/PdfView'
 import { downloadFile } from '../utils'
 import './index.scss'
@@ -68,27 +68,20 @@ function WordDocument({ url, fileName, leftDom, workerUrl }: WordViewProps) {
   if (pdfUrl) {
     const pdfName = `${(fileName || 'document').replace(/\.docx?$/i, '')}.pdf`
     const downloadMenu = (
-      <Dropdown trigger={['click']} menu={{
-        items: [
-          { key: 'word', label: '下载 Word 原文件', onClick: () => downloadFile(url, fileName) },
-          { key: 'pdf', label: '下载 PDF', onClick: () => downloadFile(pdfUrl, pdfName) },
-        ],
-      }}>
-        <Button type="text" size="small" icon={<DownloadOutlined />} aria-label="下载" aria-haspopup="menu" title="下载" />
-      </Dropdown>
+      <DownloadMenu onWord={() => downloadFile(url, fileName)} onPdf={() => downloadFile(pdfUrl, pdfName)} />
     )
     return <PdfView url={pdfUrl} fileName={pdfName} leftDom={leftDom} downloadAction={downloadMenu} />
   }
 
   return (
-    <div className="word-view">
-      <div className="word-view-tools">
-        <div className="word-view-tools-left">{leftDom}</div>
-        <Button type="text" size="small" icon={<DownloadOutlined />} disabled={!url}
-          aria-label="下载 Word 原文件" title="下载 Word 原文件" onClick={() => downloadFile(url, fileName)} />
-      </div>
-      {!result && <div className="word-view-status" role="status"><Spin /> 正在转换 Word 文档…</div>}
-      {result && 'error' in result && <div className="word-view-status" role="alert">无法预览 Word 文件：{result.error}</div>}
+    <div className="fv-word-view">
+      <Toolbar left={leftDom}>
+        <div className="fv-button-group">
+          <IconButton icon="download" disabled={!url} label="下载 Word 原文件" onClick={() => downloadFile(url, fileName)} />
+        </div>
+      </Toolbar>
+      {!result && <div className="fv-word-status"><Spinner label="正在转换 Word 文档" /> 正在转换 Word 文档…</div>}
+      {result && 'error' in result && <div className="fv-word-status" role="alert">无法预览 Word 文件：{result.error}</div>}
     </div>
   )
 }

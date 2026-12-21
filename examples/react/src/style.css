@@ -292,6 +292,7 @@ body {
 }
 .viewer
   :is(
+    .fv-toolbar,
     .pdf-view-tools,
     .word-view-tools,
     .excel-view-tools,
@@ -301,15 +302,17 @@ body {
   box-sizing: border-box;
   padding-inline: 14px;
 }
+.viewer .fv-pdf-view .fv-pdf-container,
 .viewer .pdf-view .pdf-container {
   border: 0;
   border-radius: 0;
   background: #e5e8e1;
 }
+.viewer .fv-pdf-viewer-area .fv-document-content,
 .viewer .pdf-viewer-area .document-content {
   padding-block: 14px;
 }
-.viewer .react-pdf__Page:not(.hidden-page) {
+.viewer .react-pdf__Page:not(.hidden-page, .fv-hidden-page) {
   box-shadow: 0 2px 9px #233a2b24;
 }
 @media (max-width: 850px) {
@@ -384,6 +387,7 @@ body {
   }
   .viewer
     :is(
+      .fv-toolbar,
       .pdf-view-tools,
       .word-view-tools,
       .excel-view-tools,
@@ -392,6 +396,7 @@ body {
     ) {
     padding-inline: 6px;
   }
+  .viewer .fv-toolbar-actions,
   .viewer .pdf-view .pdf-view-tools .pdf-view-tools-right {
     gap: 3px;
   }
