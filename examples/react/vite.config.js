@@ -14,8 +14,6 @@ export default defineConfig({
     include: [
       "react-pdf",
       "ahooks",
-      "antd",
-      "@ant-design/icons",
       "dayjs",
       "rtf-stream-parser",
       "iconv-lite",

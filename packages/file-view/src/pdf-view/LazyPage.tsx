@@ -1,7 +1,7 @@
 import React, { useRef, useState, useEffect } from 'react'
 import { Page, pdfjs } from 'react-pdf'
 import { useInViewport } from 'ahooks'
-import { Spin } from 'antd'
+import { Spinner } from '../components/Controls'
 
 interface LazyPageProps {
   pageNumber: number
@@ -43,7 +43,7 @@ const LazyPage = (props: LazyPageProps) => {
   }
 
   return (
-    <div ref={ref} className="page-placeholder">
+    <div ref={ref} className="fv-page-placeholder">
       {shouldLoadPage ? (
         <Page
           pageNumber={pageNumber}
@@ -53,14 +53,14 @@ const LazyPage = (props: LazyPageProps) => {
           renderAnnotationLayer={true}
           onLoadSuccess={onPageLoadSuccess}
           loading={
-            <div className="page-loading" style={{ width, height }}>
-              <Spin />
+            <div className="fv-page-loading" style={{ width, height }}>
+              <Spinner />
             </div>
           }
         />
       ) : (
-        <div className="placeholder-content" style={{ width, height }}>
-          <Spin description={`加载第 ${pageNumber} 页中...`} />
+        <div className="fv-page-loading" style={{ width, height }}>
+          <Spinner label={`加载第 ${pageNumber} 页中...`} />
         </div>
       )}
     </div>

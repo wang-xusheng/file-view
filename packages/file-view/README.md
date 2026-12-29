@@ -50,6 +50,23 @@ export default function ReportPreview() {
 
 组件对应的属性类型也可直接导入，例如 `import type { WordViewProps } from '@luo-luo/file-view'`。
 
+## 样式与交互
+
+工具栏、加载状态和预览弹窗使用内置样式及 SVG 图标，无需安装 UI 组件库。可在预览容器上设置 CSS 变量，弹窗会继承容器的配色：
+
+```css
+.my-preview {
+  --fv-primary: #1677ff;    /* 主按钮、焦点及加载动画 */
+  --fv-text: #1a1d26;       /* 工具栏文字和图标 */
+  --fv-border: #e5e6eb;     /* 控件边框 */
+  --fv-hover: #eef3ff;      /* 控件悬停背景 */
+  --fv-surface: #fff;       /* 弹窗和菜单背景 */
+  --fv-background: #eef3ff; /* PDF、图片和邮件预览背景 */
+}
+```
+
+组件内部的类名统一使用 `fv-` 前缀。若应用曾覆盖 `.pdf-view`、`.photo-view` 等内部样式，请同步更新选择器。PDF 和图片的全屏预览需要浏览器支持原生 `<dialog>` 的 `showModal()`。按 Esc 关闭弹窗；如果 Word 下载菜单已展开，首次按 Esc 只会收起菜单。
+
 ## 文件地址与运行环境
 
 - **PDF：** 普通 URL 需要以 `.pdf` 结尾。若下载地址不带扩展名或带签名查询参数，可先取回 Blob，用 `URL.createObjectURL(blob)` 生成地址，并传入以 `.pdf` 结尾的 `fileName`。切换文件或卸载组件后，用 `URL.revokeObjectURL` 释放自己创建的地址。

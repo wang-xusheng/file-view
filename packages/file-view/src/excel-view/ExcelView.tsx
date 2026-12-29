@@ -1,11 +1,10 @@
-import { DownloadOutlined } from '@ant-design/icons'
 import { LocaleType } from '@univerjs/presets'
 import { UniverSheetsCorePreset } from '@univerjs/preset-sheets-core'
 import UniverPresetSheetsCoreZhCN from '@univerjs/preset-sheets-core/locales/zh-CN'
 import { UniverSheetsDrawingPreset } from '@univerjs/presets/preset-sheets-drawing'
 import { createUniver, mergeLocales } from '@univerjs/presets'
 import { useEventListener, useRequest } from 'ahooks'
-import { Button, Spin } from 'antd'
+import { IconButton, Spinner, Toolbar } from '../components/Controls'
 import { useEffect, useRef } from 'react'
 import { downloadFile } from '../utils'
 import { loadAndConvert } from './convert'
@@ -75,28 +74,22 @@ const ExcelView: React.FC<ExcelViewProps> = ({ url, fileName, leftDom }) => {
   }, { target: containerRef })
 
   return (
-    <div className="excel-view">
-      <div className="excel-view-tools">
-        <div className="excel-view-tools-left">{leftDom}</div>
-        <div className="excel-view-tools-right">
-          {url && (
-            <Button
-              size="small"
-              type="text"
-              icon={<DownloadOutlined />}
-              onClick={() => downloadFile(url, fileName)}
-            />
-          )}
-        </div>
-      </div>
-      <div className="excel-view-container">
+    <div className="fv-excel-view">
+      <Toolbar left={leftDom}>
+        {url && (
+          <div className="fv-button-group">
+            <IconButton icon="download" label="下载表格" onClick={() => downloadFile(url, fileName)} />
+          </div>
+        )}
+      </Toolbar>
+      <div className="fv-excel-view-container">
         {loading && (
-          <div className="excel-view-loading">
-            <Spin />
+          <div className="fv-excel-view-loading">
+            <Spinner />
           </div>
         )}
         {error && (
-          <div className="excel-view-error">{error.message || '文件加载失败'}</div>
+          <div className="fv-excel-view-error">{error.message || '文件加载失败'}</div>
         )}
         <div
           ref={containerRef}

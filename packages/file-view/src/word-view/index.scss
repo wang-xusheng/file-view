@@ -1,4 +1,4 @@
-.word-view {
+.fv-word-view {
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -6,20 +6,31 @@
   min-height: 0;
 }
 
-.word-view-tools {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  gap: 12px;
-  min-height: 48px;
-}
-
-.word-view-tools-left {
-  flex: 1;
-  min-width: 0;
-}
-
-.word-view-status {
+.fv-word-status {
   padding: 16px;
   overflow-wrap: anywhere;
+}
+
+.fv-download {
+  position: relative;
+  display: flex;
+}
+
+.fv-download-options {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 10;
+  display: grid;
+  width: max-content;
+  padding: 4px;
+  background: var(--fv-surface, #fff);
+  border: 1px solid var(--fv-border, #e5e6eb);
+  border-radius: 6px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 12%);
+
+  .fv-button {
+    justify-content: flex-start;
+    border: none;
+  }
 }
